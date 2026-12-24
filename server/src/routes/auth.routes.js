@@ -1,6 +1,7 @@
 const express = require("express");
 const { rateLimit } = require("express-rate-limit");
-const { register } = require("../controllers/auth.controller");
+const { register, login } = require("../controllers/auth.controller");
+
 
 const router = express.Router();
 
@@ -15,6 +16,19 @@ const registrationLimiter = rateLimit({
     }
 });
 
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    message: {
+        success: false,
+        message: "Too many login attempts. Try again later."
+    }
+});
+
 router.post("/register", registrationLimiter, register);
+router.post("/login", loginLimiter, login);
 
 module.exports = router;
