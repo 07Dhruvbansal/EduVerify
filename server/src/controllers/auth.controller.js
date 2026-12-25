@@ -136,4 +136,18 @@ const login = async (req, res) => {
     }
 };
 
-module.exports = { register, login };
+const getMe = (req, res) => {
+    return res.status(200).json({
+        success: true,
+        data: {
+            id: req.user._id,
+            name: req.user.name,
+            email: req.user.email,
+            role: req.user.role,
+            institutionId: req.user.institutionId,
+            isActive: req.user.isActive
+        }
+    });
+};
+
+module.exports = { register, login, getMe };
