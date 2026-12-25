@@ -150,4 +150,18 @@ const getMe = (req, res) => {
     });
 };
 
-module.exports = { register, login, getMe };
+const logout = (req, res) => {
+    res.clearCookie("accessToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        path: "/"
+    });
+
+    return res.status(200).json({
+        success: true,
+        message: "Logout successful"
+    });
+};
+
+module.exports = { register, login, getMe, logout };
