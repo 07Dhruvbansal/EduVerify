@@ -21,7 +21,10 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-if (process.env.NODE_ENV === "development") {
+if (
+    process.env.NODE_ENV === "development" ||
+    process.env.NODE_ENV === "test"
+) {
     app.use("/api/auth", authRoutes);
 }
 
