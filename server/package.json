@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+  "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "test:db": "node tests/test-db-connection.js && node tests/test-db-isolation.js",
+    "test:all": "npm run test:db && npm test",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },
