@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/auth.routes");
 const cookieParser = require("cookie-parser");
+const institutionRoutes = require("./routes/institution.routes");
 
 const app = express();
 
@@ -26,6 +27,7 @@ if (
     process.env.NODE_ENV === "test"
 ) {
     app.use("/api/auth", authRoutes);
+    app.use("/api/institutions", institutionRoutes);
 }
 
 module.exports = app;
