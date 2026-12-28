@@ -1,0 +1,8 @@
+const ROLES = Object.freeze({
+    AICTE_ADMIN: "AICTE_ADMIN",
+    INSTITUTION_ADMIN: "INSTITUTION_ADMIN",
+    STUDENT: "STUDENT",
+    VERIFIER: "VERIFIER"
+});
+
+module.exports = ROLES;
