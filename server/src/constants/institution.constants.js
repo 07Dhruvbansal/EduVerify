@@ -1,0 +1,17 @@
+const INSTITUTION_TYPES = Object.freeze({
+    UNIVERSITY: "UNIVERSITY",
+    COLLEGE: "COLLEGE",
+    STANDALONE: "STANDALONE"
+});
+
+const APPROVAL_STATUS = Object.freeze({
+    PENDING: "PENDING",
+    APPROVED: "APPROVED",
+    REJECTED: "REJECTED",
+    WITHDRAWN: "WITHDRAWN"
+});
+
+module.exports = {
+    INSTITUTION_TYPES,
+    APPROVAL_STATUS
+};
