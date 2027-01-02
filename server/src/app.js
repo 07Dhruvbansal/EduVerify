@@ -3,6 +3,7 @@ const cors = require("cors");
 const authRoutes = require("./routes/auth.routes");
 const cookieParser = require("cookie-parser");
 const institutionRoutes = require("./routes/institution.routes");
+const institutionAdminRoutes = require("./routes/institutionAdmin.routes");
 
 const app = express();
 
@@ -28,6 +29,8 @@ if (
 ) {
     app.use("/api/auth", authRoutes);
     app.use("/api/institutions", institutionRoutes);
+    app.use("/api/institution-admins", institutionAdminRoutes);
 }
+
 
 module.exports = app;

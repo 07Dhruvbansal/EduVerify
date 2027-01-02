@@ -43,6 +43,12 @@ const userSchema = new mongoose.Schema(
             }
         },
 
+        adminEligibility: {
+            type: Boolean,
+            default: false,
+            select: false
+        },
+
         isActive: {
             type: Boolean,
             default: true
